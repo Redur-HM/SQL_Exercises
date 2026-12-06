@@ -38,11 +38,10 @@ ALTER COLUMN  salary FLOAT;
 --Um den Spaltennamen zu ändern, muss die Funktion aufgerufen werden.
 EXEC sp_rename 'table_name.old_column_name', 'new_column_name', 'COLUMN';
 
+--erstmal diese Befehle ausführen
 ALTER TABLE users
 ADD CONSTRAINT df_first_name
 DEFAULT 'missed' FOR first_name;
--- Fügt der bereits vorhandenen Spalte einen Standardwert hinzu,
--- der verwendet wird, wenn beim INSERT kein Wert angegeben wird.
-INSERT INTO users (last_name) VALUES ('We');
-
+-- Legt einen Standardwert bei der bereits vorhandenen Spalte fest,
+--wenn beim INSERT kein Wert angegeben wird.
 SELECT * FROM users; 
