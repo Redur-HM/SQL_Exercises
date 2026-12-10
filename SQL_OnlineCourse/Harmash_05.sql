@@ -122,3 +122,27 @@ VALUES ('SQL Code', 235, 45);-- geklappt.
 
 ALTER TABLE books
 DROP CONSTRAINT check_book_preis;
+
+
+--TRANSACTION
+BEGIN TRANSACTION;
+-- BEGIN TRANSACTION: Startet eine Transaktion.
+
+INSERT INTO users (first_name, last_name, country)
+VALUES ('Red', 'Kobani', 'Germany');
+
+COMMIT;
+-- COMMIT: Bestätigt die Änderungen und speichert sie dauerhaft.
+
+SELECT * FROM users;
+
+BEGIN TRANSACTION;
+-- ROLLBACK: Macht alle Änderungen der Transaktion rückgängig.
+
+INSERT INTO users (first_name, last_name, country)
+VALUES ('Ali', 'Mustafa', 'Syria');
+
+ROLLBACK;
+-- ROLLBACK: Macht alle Änderungen der Transaktion rückgängig.
+
+SELECT * FROM users;
