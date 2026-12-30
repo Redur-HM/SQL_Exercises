@@ -63,3 +63,48 @@ WHERE first_name NOT LIKE 'A%' AND first_name NOT LIKE 'R%';--weder mit A noch m
 
 
 --Unterabfrage (Sub Query).
+CREATE TABLE scientists (
+    id        INT NOT NULL PRIMARY KEY IDENTITY,
+    name      VARCHAR(50),
+    salary    DECIMAL(7,2),
+    country   VARCHAR(50),
+    continent VARCHAR(50)
+);
+
+INSERT INTO scientists VALUES ( 'Ahmad', 4200, 'KSA', 'Asia');
+INSERT INTO scientists VALUES ( 'Rami', 2750, 'Egypt', 'Africa');
+INSERT INTO scientists VALUES ( 'Said', 3900, 'Lebanon', 'Asia');
+INSERT INTO scientists VALUES ( 'Noura', 3150, 'Algeria', 'Africa');
+INSERT INTO scientists VALUES ( 'Amani', 2950, 'Morocco', 'Africa');
+INSERT INTO scientists VALUES ( 'Mhamad', 3700, 'Lebanon', 'Asia');
+INSERT INTO scientists VALUES ( 'Wissam', 3550, 'Oman', 'Asia');
+INSERT INTO scientists VALUES ( 'Mostafa', 4120, 'Qatar', 'Asia');
+INSERT INTO scientists VALUES ( 'Houssam', 6800, 'Germany', 'Europe');
+INSERT INTO scientists VALUES ( 'Jana', 7500, 'Canada', 'North America');
+SELECT * FROM scientists;
+
+SELECT * FROM scientists
+WHERE salary = (SELECT MAX(salary) FROM scientists);
+--Entspricht dem höchsten Salary-Wert in der Tabelle scientists.
+
+SELECT name, salary FROM scientists
+WHERE salary < (SELECT AVG(salary) FROM scientists);
+
+--mit Having
+SELECT continent, COUNT(id) AS total
+FROM scientists
+GROUP BY continent
+HAVING COUNT(id) > (
+    SELECT COUNT(id)
+    FROM scientists
+    WHERE continent = 'Europe');
+-- Zeigt alle Kontinente, die mehr Wissenschaftler als Europa haben.
+
+SELECT continent, COUNT(id) AS total
+FROM scientists
+GROUP BY continent
+HAVING COUNT(id) = (SELECT TOP 1 COUNT(id) AS max_count
+                    FROM scientists
+                    GROUP BY continent
+                    ORDER BY max_count DESC);
+-- Zeigt den Kontinent mit der höchsten Anzahl an Wissenschaftlern.
