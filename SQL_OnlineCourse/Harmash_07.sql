@@ -295,3 +295,26 @@ FROM users u
 JOIN genders g ON u.gender_id = g.id
 JOIN roles r ON u.role_id = r.id
 ORDER BY r.title;
+
+
+-- Zeigt den Benutzernamen jeder Person an, die einen Kommentar geschrieben hat,
+-- sowie den Kommentartext und den Titel des Beitrags, den sie kommentiert hat.
+SELECT u.username, c.content AS comment, p.title AS on_post
+FROM comments c
+JOIN users u ON c.user_id = u.id
+JOIN posts p ON c.post_id = p.id;
+
+
+-- Zeigt die Anzahl der Beiträge in jeder Kategorie an.
+SELECT c.title AS categories, COUNT(p.category_id) AS posts
+FROM categories c LEFT JOIN posts p
+ON p.category_id = c.id
+GROUP BY c.title;
+
+
+-- Zeigt den Inhalt jedes Kommentars an, der eine Antwort auf einen anderen Kommentar ist,
+-- sowie den Inhalt des Kommentars, auf den geantwortet wurde.
+SELECT c1.content AS comment, c2.content AS reply
+FROM comments c1
+JOIN comments c2
+ON c2.parent_comment_id = c1.id;
